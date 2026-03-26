@@ -1,0 +1,52 @@
+[gd_scene format=4 uid="uid://cmqyba208tmbu"]
+
+[ext_resource type="Script" uid="uid://c1kwbbweprsrq" path="res://Scripts/quest_template.gd" id="1_agdus"]
+[ext_resource type="PackedScene" uid="uid://ihhbwshssytw" path="res://Level Building Blocks/block.tscn" id="2_nuk30"]
+[ext_resource type="PackedScene" uid="uid://cqsdrx6c3bhu6" path="res://Players/quest_player.tscn" id="3_fcvgd"]
+[ext_resource type="PackedScene" uid="uid://b4lp6kedqv4oc" path="res://Level Building Blocks/long_death_barrier.tscn" id="4_f48pj"]
+[ext_resource type="PackedScene" uid="uid://cr6qg0k4di6cp" path="res://Level Building Blocks/level_end.tscn" id="5_nuk30"]
+[ext_resource type="PackedScene" uid="uid://bh867nrb0eprg" path="res://Other Scenes/quest_menu.tscn" id="6_fcvgd"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_gf0qy"]
+resource_name = "Blocks"
+scenes/1/scene = ExtResource("2_nuk30")
+
+[sub_resource type="TileSet" id="TileSet_0k0k5"]
+sources/0 = SubResource("TileSetScenesCollectionSource_gf0qy")
+
+[node name="QuestTemplate" type="Node2D" unique_id=363509898]
+script = ExtResource("1_agdus")
+
+[node name="Background" type="ColorRect" parent="." unique_id=518958710]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -8224.0
+offset_right = 32936.0
+grow_vertical = 0
+color = Color(0, 0.7254902, 0.9843137, 1)
+
+[node name="GroundBlocks" type="TileMapLayer" parent="." unique_id=1630562611]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAQABAP//AAAAAAAAAQACAP//AAAAAAAAAQADAP//AAAAAAAAAQAEAP//AAAAAAAAAQAFAP//AAAAAAAAAQAGAP//AAAAAAAAAQAHAP//AAAAAAAAAQAIAP//AAAAAAAAAQAJAP//AAAAAAAAAQAKAP//AAAAAAAAAQALAP//AAAAAAAAAQAMAP//AAAAAAAAAQANAP//AAAAAAAAAQAOAP//AAAAAAAAAQAPAP//AAAAAAAAAQARAP//AAAAAAAAAQAQAP//AAAAAAAAAQA=")
+tile_set = SubResource("TileSet_0k0k5")
+
+[node name="QuestPlayer" parent="." unique_id=1473326303 instance=ExtResource("3_fcvgd")]
+position = Vector2(104, -72)
+
+[node name="LongDeathBarrier" parent="." unique_id=1887741526 instance=ExtResource("4_f48pj")]
+position = Vector2(1096, 120)
+scale = Vector2(20, 1)
+
+[node name="LevelEnd" parent="." unique_id=1578806208 instance=ExtResource("5_nuk30")]
+position = Vector2(512, -132)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1030580094]
+
+[node name="QuestMenu" parent="UI" unique_id=1274150704 instance=ExtResource("6_fcvgd")]
+visible = false
+
+[connection signal="pressed" from="UI/QuestMenu/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="UI/QuestMenu/VBoxContainer/ExitLevel" to="." method="_on_exit_level_pressed"]
+
+[editable path="UI/QuestMenu"]

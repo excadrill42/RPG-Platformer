@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://4sdilet6pp6l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4jfpg"]
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1v0v"]
+bg_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b8nim"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="QuestScreen" type="Node2D" unique_id=884882908]
+
+[node name="BackgroundPanel" type="Panel" parent="." unique_id=11746059]
+offset_left = 113.0
+offset_top = 60.0
+offset_right = 1035.0
+offset_bottom = 572.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4jfpg")
+
+[node name="QuestNamePanel" type="Panel" parent="BackgroundPanel" unique_id=422724960]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -328.5
+offset_top = 44.0
+offset_right = 328.5
+offset_bottom = 102.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o1v0v")
+
+[node name="QuestName" type="RichTextLabel" parent="BackgroundPanel/QuestNamePanel" unique_id=835568537]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -227.0
+offset_right = 227.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 36
+text = "Basic Training"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="BackgroundPanel" unique_id=432003202]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = -148.0
+offset_right = 841.0
+offset_bottom = -46.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Description: Traverse this dangerous terrain..."
+
+[node name="PreviewBorder" type="Panel" parent="BackgroundPanel" unique_id=1029711612]
+z_index = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = -144.0
+offset_right = 196.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_b8nim")

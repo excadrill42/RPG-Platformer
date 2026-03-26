@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cpoq0fllreipc"]
+
+[ext_resource type="PackedScene" uid="uid://wkkv28r6t1cf" path="res://NPCs/npc.tscn" id="1_g2502"]
+[ext_resource type="Texture2D" uid="uid://dj7rg858brnnk" path="res://Assets/Helicopter.png" id="2_0lybf"]
+
+[node name="Helicopter" unique_id=1608021186 instance=ExtResource("1_g2502")]
+npc_name = "Heli"
+dialogue = ["Hi! I am Heli the helicopter."]
+
+[node name="CollisionPolygon2D" parent="." index="1" unique_id=1078146458]
+polygon = PackedVector2Array(-60, -3, -50, -12, -38, -12, -38, -5, -20, -5, -11, -19, 4, -23, 5, -56, 12, -55, 12, -29, 59, -28, 60, -16, 63, -5, 62, 24, 13, 28, 12, 54, 4, 55, 5, 28, -12, 26, -19, 9, -31, 9, -36, 15, -50, 16)
+
+[node name="Sprite2D" type="Sprite2D" parent="SpriteHolder" parent_id_path=PackedInt32Array(767667347) index="0" unique_id=1978920185]
+texture = ExtResource("2_0lybf")

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://wkkv28r6t1cf"]
+
+[ext_resource type="Script" uid="uid://bk4iiv4xbwp64" path="res://Scripts/npc.gd" id="1_xxcha"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dpar4"]
+size = Vector2(198.1875, 183.07813)
+
+[node name="NPC" type="StaticBody2D" unique_id=1608021186]
+script = ExtResource("1_xxcha")
+
+[node name="TalkArea" type="Area2D" parent="." unique_id=1202649455]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TalkArea" unique_id=1452094608]
+shape = SubResource("RectangleShape2D_dpar4")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1078146458]
+polygon = PackedVector2Array(-73, -2, -71, -20, -51, -26, -31, -54, -15, -63, 27, -40, 78, -1, 27, 38, -12, 62, -31, 53, -52, 27, -70, 20)
+
+[node name="SpriteHolder" type="Node2D" parent="." unique_id=767667347]
+
+[connection signal="body_entered" from="TalkArea" to="." method="_on_talk_area_body_entered"]
+[connection signal="body_exited" from="TalkArea" to="." method="_on_talk_area_body_exited"]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://def7by7pn78ti"]
+
+[ext_resource type="PackedScene" uid="uid://wkkv28r6t1cf" path="res://NPCs/npc.tscn" id="1_edjl1"]
+
+[node name="BoxGuy" unique_id=1608021186 instance=ExtResource("1_edjl1")]
+npc_name = "Mr. Box"
+dialogue = ["Hey there buddy. My name is Mr. Box. I have some things I need to teach you. Listen closely, okay?", "In this world, we all have one job: platform. The better you are at platforming, the better you will do for yourself. In fact, the only way to move up in this society is to hone your platforming skills to perfection.", "Lucky for you, I am willing to help you out. I can offer you some practice. Just accept this quest, and you will be able to earn some experience (and some quick cash)!"]
+
+[node name="CollisionPolygon2D" parent="." index="1" unique_id=1078146458]
+polygon = PackedVector2Array(-60, -60, -60, 60, 60, 60, 60, -60)
+
+[node name="ColorRect" type="ColorRect" parent="SpriteHolder" parent_id_path=PackedInt32Array(767667347) index="0" unique_id=2087996915]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.57723516, 0.18656969, 0.20185837, 1)

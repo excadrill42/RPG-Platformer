@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bgjfby8bptcg5"]
+
+[ext_resource type="PackedScene" uid="uid://4sdilet6pp6l" path="res://Quest Screens/quest_screen.tscn" id="1_wdyam"]
+[ext_resource type="Texture2D" uid="uid://bh8h34mrir8fs" path="res://Assets/Quest 1 Preview.png" id="2_ou3id"]
+
+[node name="QuestScreen1" unique_id=884882908 instance=ExtResource("1_wdyam")]
+
+[node name="QuestName" parent="BackgroundPanel/QuestNamePanel" parent_id_path=PackedInt32Array(422724960) index="0" unique_id=835568537]
+text = "Movement Training"
+
+[node name="Description" parent="BackgroundPanel" parent_id_path=PackedInt32Array(11746059) index="1" unique_id=432003202]
+text = "Embark on this quest to start your journey as a professional platformer! 
+Press \"e\" to enter or \"q\" to quit."
+autowrap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=1447707911]
+position = Vector2(573.99994, 280.99997)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_ou3id")

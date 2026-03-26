@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://i6hjybx3uq37"]
+
+[ext_resource type="PackedScene" uid="uid://wkkv28r6t1cf" path="res://NPCs/npc.tscn" id="1_yym33"]
+[ext_resource type="Texture2D" uid="uid://bd2k54jlxb47q" path="res://Assets/Kirby.png" id="2_mauuu"]
+
+[node name="Kirby" unique_id=1608021186 instance=ExtResource("1_yym33")]
+
+[node name="Sprite2D" type="Sprite2D" parent="SpriteHolder" parent_id_path=PackedInt32Array(767667347) index="0" unique_id=217326886]
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("2_mauuu")

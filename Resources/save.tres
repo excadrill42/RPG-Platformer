@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SaveData" format=3 uid="uid://ftfbno1r115u"]
+
+[ext_resource type="Script" uid="uid://dkd22c3ir1sxj" path="res://Resources/save_data.gd" id="1_dvlvu"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_dvlvu")
+jump_unlocked = true
+metadata/_custom_type_script = "uid://dkd22c3ir1sxj"

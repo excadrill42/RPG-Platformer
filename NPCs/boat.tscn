@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cfpk2lwbx1t4j"]
+
+[ext_resource type="PackedScene" uid="uid://wkkv28r6t1cf" path="res://NPCs/npc.tscn" id="1_viw7v"]
+[ext_resource type="Texture2D" uid="uid://b2xg4imnspxjw" path="res://Assets/Boat.png" id="2_henu8"]
+
+[node name="Boat" unique_id=1608021186 instance=ExtResource("1_viw7v")]
+
+[node name="Sprite2D" type="Sprite2D" parent="SpriteHolder" parent_id_path=PackedInt32Array(767667347) index="0" unique_id=792846035]
+texture = ExtResource("2_henu8")

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://coxl515t8786d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u5kik"]
+bg_color = Color(0.11764706, 0.39215687, 0.6, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpvkq"]
+bg_color = Color(0.11764706, 0.19607843, 0.6, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yrgx8"]
+bg_color = Color(0.11764706, 0.6, 0.6, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MenuButton" type="Button" unique_id=1369936471]
+offset_right = 40.0
+offset_bottom = 32.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_u5kik")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cpvkq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yrgx8")
+text = "Example"

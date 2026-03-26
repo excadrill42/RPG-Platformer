@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bssel4kceubmc"]
+
+[ext_resource type="PackedScene" uid="uid://4sdilet6pp6l" path="res://Quest Screens/quest_screen.tscn" id="1_jhtj2"]
+[ext_resource type="Texture2D" uid="uid://b33ovism4lc6m" path="res://Assets/Quest 2 Preview.png" id="2_7hh0h"]
+
+[node name="QuestScreen2" unique_id=884882908 instance=ExtResource("1_jhtj2")]
+
+[node name="QuestName" parent="BackgroundPanel/QuestNamePanel" parent_id_path=PackedInt32Array(422724960) index="0" unique_id=835568537]
+text = "Jump Training"
+
+[node name="Description" parent="BackgroundPanel" parent_id_path=PackedInt32Array(11746059) index="1" unique_id=432003202]
+text = "Jump your way to victory! 
+Warning: Without the ability to jump, death is guaranteed!"
+autowrap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=561107291]
+position = Vector2(573.99994, 279.99997)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_7hh0h")

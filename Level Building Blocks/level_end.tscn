@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cr6qg0k4di6cp"]
+
+[ext_resource type="Texture2D" uid="uid://1ktko1qi88la" path="res://Assets/Flag.png" id="1_v06a4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lmp1b"]
+size = Vector2(144, 207.25)
+
+[node name="LevelEnd" type="Area2D" unique_id=1578806208]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=111252868]
+texture = ExtResource("1_v06a4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=398246159]
+position = Vector2(0, -0.375)
+shape = SubResource("RectangleShape2D_lmp1b")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

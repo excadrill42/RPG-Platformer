@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b4lp6kedqv4oc"]
+
+[ext_resource type="PackedScene" uid="uid://c1xruy4k07djq" path="res://Level Building Blocks/death_barrier.tscn" id="1_8qsu2"]
+
+[node name="LongDeathBarrier" unique_id=471769989 instance=ExtResource("1_8qsu2")]
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1921481744]
+scale = Vector2(10, 1)

@@ -1,0 +1,15 @@
+[gd_scene format=4 uid="uid://cnfrlokfvubhv"]
+
+[ext_resource type="PackedScene" uid="uid://cmqyba208tmbu" path="res://Quests/quest_template.tscn" id="1_tvjqp"]
+
+[node name="Quest2" unique_id=363509898 instance=ExtResource("1_tvjqp")]
+WorldOrigin = "res://Worlds/world_1.tscn"
+Unlockable = "sprint"
+
+[node name="GroundBlocks" parent="." index="0" unique_id=1630562611]
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAQABAP//AAAAAAAAAQACAP//AAAAAAAAAQADAP//AAAAAAAAAQAEAP//AAAAAAAAAQAFAP//AAAAAAAAAQAGAP//AAAAAAAAAQAHAP//AAAAAAAAAQAIAP//AAAAAAAAAQAJAP//AAAAAAAAAQAUAP//AAAAAAAAAQAVAP//AAAAAAAAAQAWAP//AAAAAAAAAQAXAP//AAAAAAAAAQAYAP//AAAAAAAAAQAZAP//AAAAAAAAAQAaAP//AAAAAAAAAQAbAP//AAAAAAAAAQAcAP//AAAAAAAAAQAdAP//AAAAAAAAAQAeAP//AAAAAAAAAQA=")
+
+[node name="LevelEnd" parent="." index="3" unique_id=1578806208]
+position = Vector2(818, -132)
+
+[editable path="UI/QuestMenu"]

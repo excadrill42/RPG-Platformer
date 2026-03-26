@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ck8pklbi3atrn"]
+
+[ext_resource type="PackedScene" uid="uid://wkkv28r6t1cf" path="res://NPCs/npc.tscn" id="1_s46f0"]
+[ext_resource type="Texture2D" uid="uid://b48jl5gdxm8td" path="res://Assets/Plane.png" id="2_dpar4"]
+
+[node name="Plane" unique_id=1608021186 instance=ExtResource("1_s46f0")]
+
+[node name="Sprite2D" type="Sprite2D" parent="SpriteHolder" parent_id_path=PackedInt32Array(767667347) index="0" unique_id=369857329]
+texture = ExtResource("2_dpar4")

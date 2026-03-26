@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c1xruy4k07djq"]
+
+[ext_resource type="Script" uid="uid://dcar7w32a2508" path="res://Scripts/death_barrier.gd" id="1_hl5rk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hl5rk"]
+
+[node name="DeathBarrier" type="Area2D" unique_id=471769989 groups=["death"]]
+script = ExtResource("1_hl5rk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1921481744]
+shape = SubResource("RectangleShape2D_hl5rk")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

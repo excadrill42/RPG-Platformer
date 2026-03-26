@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cqsdrx6c3bhu6"]
+
+[ext_resource type="Script" uid="uid://bkjdebicpdfjr" path="res://Scripts/quest_player.gd" id="1_cq4ls"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nletn"]
+size = Vector2(40, 40)
+
+[node name="QuestPlayer" type="CharacterBody2D" unique_id=1473326303 groups=["player"]]
+script = ExtResource("1_cq4ls")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=567978047]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.5278625, 0.46272874, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=485518456]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_nletn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=634340091]
+limit_left = 0
+limit_bottom = 0
+
+[node name="LeftRay" type="RayCast2D" parent="." unique_id=1419119179 groups=["left_ray"]]
+position = Vector2(15, 0)
+target_position = Vector2(-16, 0)
+
+[node name="LeftRay2" type="RayCast2D" parent="." unique_id=2042826597 groups=["left_ray"]]
+position = Vector2(15, 20)
+target_position = Vector2(-16, 0)
+
+[node name="LeftRay3" type="RayCast2D" parent="." unique_id=1426276505 groups=["left_ray"]]
+position = Vector2(15, 40)
+target_position = Vector2(-16, 0)
+
+[node name="UpRay" type="RayCast2D" parent="." unique_id=792309979 groups=["up_ray"]]
+position = Vector2(0, 15)
+rotation = 1.5707964
+target_position = Vector2(-16, 0)
+
+[node name="UpRay2" type="RayCast2D" parent="." unique_id=339398843 groups=["up_ray"]]
+position = Vector2(20, 15)
+rotation = 1.5707964
+target_position = Vector2(-16, 0)
+
+[node name="UpRay3" type="RayCast2D" parent="." unique_id=1677611233 groups=["up_ray"]]
+position = Vector2(40, 15)
+rotation = 1.5707964
+target_position = Vector2(-16, 0)
+
+[node name="RightRay" type="RayCast2D" parent="." unique_id=1902204334 groups=["right_ray"]]
+position = Vector2(25, 0)
+target_position = Vector2(16, 0)
+
+[node name="RightRay2" type="RayCast2D" parent="." unique_id=1634964329 groups=["right_ray"]]
+position = Vector2(25, 20)
+target_position = Vector2(16, 0)
+
+[node name="RightRay3" type="RayCast2D" parent="." unique_id=994872390 groups=["right_ray"]]
+position = Vector2(25, 40)
+target_position = Vector2(16, 0)

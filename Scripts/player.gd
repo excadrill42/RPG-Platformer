@@ -1,0 +1,76 @@
+extends CharacterBody2D
+@onready var textNode = get_node_or_null("../UI/DialogueBox/Panel/Text")
+@onready var DialogueBox = get_node_or_null("../UI/DialogueBox")
+@onready var npcNameNode = get_node_or_null("../UI/DialogueBox/Panel/Name")
+const SPEED = 150.0
+
+var movement_stopped = false
+var talking = false
+
+func _ready() -> void:
+	if textNode != null:
+		textNode.text = "I love Mariah"
+	if DialogueBox != null:
+		DialogueBox.hide()
+
+
+func _physics_process(delta: float) -> void:
+	if !movement_stopped:
+		if Input.is_action_pressed("up"):
+			position.y -= SPEED * delta
+		if Input.is_action_pressed("down"):
+			position.y += SPEED * delta
+		if Input.is_action_pressed("right"):
+			position.x += SPEED * delta
+		if Input.is_action_pressed("left"):
+			position.x -= SPEED * delta
+
+	move_and_slide()
+
+func talk(npc_text, npc_name, quest_screen, quest):
+	DialogueBox.show()
+	npcNameNode.text = npc_name
+	movement_stopped = true
+	talking = true
+	for line in npc_text:
+		textNode.text = line
+		await wait_for_e()
+	if ResourceLoader.exists(quest_screen):
+		var quest_screen_resource = load(quest_screen)
+		if quest_screen_resource is PackedScene:
+			DialogueBox.hide()
+			var quest_screen_scene = quest_screen_resource.instantiate()
+			$"../UI".add_child(quest_screen_scene)
+			var result = await wait_for_choice()
+			if result == "enter":
+				var quest_resource = load(quest)
+				if quest_resource is PackedScene:
+					global.player_current_position = position
+					print(global.player_current_position)
+					get_tree().change_scene_to_packed(quest_resource)
+					return
+			quest_screen_scene.queue_free()
+	end_dialogue()
+
+
+func end_dialogue():
+	await get_tree().process_frame
+	DialogueBox.hide()
+	movement_stopped = false
+	talking = false
+
+func wait_for_e():
+	while Input.is_action_pressed("e"):
+		await get_tree().process_frame
+	while not Input.is_action_just_pressed("e"):
+		await get_tree().process_frame
+
+func wait_for_choice():
+	while true:
+		await get_tree().process_frame
+
+		if Input.is_action_just_pressed("e"):
+			return "enter"
+
+		if Input.is_action_just_pressed("q"):
+			return "quit"

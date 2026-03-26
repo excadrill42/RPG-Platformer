@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bjbsxt4p56e16"]
+
+[ext_resource type="PackedScene" uid="uid://tgfaqt1ebqyt" path="res://Other Scenes/dialogue_box.tscn" id="1_4408o"]
+[ext_resource type="Texture2D" uid="uid://cg65gikkso3l4" path="res://Assets/forest_path.png" id="2_t0eno"]
+[ext_resource type="PackedScene" uid="uid://btnncjqh42ha8" path="res://Players/player.tscn" id="3_j73ch"]
+
+[node name="WorldTemplate" type="Node2D" unique_id=502025764]
+
+[node name="Boundary" type="StaticBody2D" parent="." unique_id=925187526]
+metadata/_edit_lock_ = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Boundary" unique_id=968495690]
+position = Vector2(5.999996, -2.3841858e-07)
+scale = Vector2(0.99555886, 0.99373037)
+build_mode = 1
+polygon = PackedVector2Array(-6.0267625, 652.0884, 1151.1124, 652.0884, 1151.1124, 2.3992283e-07, -6.0267625, 2.3992283e-07)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=102728541]
+
+[node name="DialogueBox" parent="UI" unique_id=1561836757 instance=ExtResource("1_4408o")]
+visible = false
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1441587267]
+z_index = -1
+texture = ExtResource("2_t0eno")
+centered = false
+
+[node name="Player" parent="." unique_id=1742264505 instance=ExtResource("3_j73ch")]
+position = Vector2(309.00006, 227.00002)
+scale = Vector2(1.0000001, 1.0000001)
+
+[editable path="UI/DialogueBox"]
