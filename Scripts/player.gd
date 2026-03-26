@@ -6,6 +6,7 @@ const SPEED = 150.0
 
 var movement_stopped = false
 var talking = false
+var direction: Vector2 = Vector2(0.0, 0.0)
 
 func _ready() -> void:
 	if textNode != null:
@@ -16,14 +17,16 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if !movement_stopped:
+		direction = Vector2(0, 0)
 		if Input.is_action_pressed("up"):
-			position.y -= SPEED * delta
+			direction.y = -1
 		if Input.is_action_pressed("down"):
-			position.y += SPEED * delta
+			direction.y = 1
 		if Input.is_action_pressed("right"):
-			position.x += SPEED * delta
+			direction.x = 1
 		if Input.is_action_pressed("left"):
-			position.x -= SPEED * delta
+			direction.x = -1
+		position += SPEED * direction.normalized() * delta
 
 	move_and_slide()
 
