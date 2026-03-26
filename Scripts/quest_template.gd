@@ -1,8 +1,8 @@
 extends Node2D
 
-@onready var LevelEnd = $LevelEnd
-@onready var Player = $QuestPlayer
-@onready var QuestMenu = $UI/QuestMenu
+@onready var LevelEnd: Area2D = $LevelEnd
+@onready var Player: CharacterBody2D = $QuestPlayer
+@onready var QuestMenu: Control = $UI/QuestMenu
 
 @export var WorldOrigin : String
 @export var Unlockable: String

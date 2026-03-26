@@ -5,15 +5,13 @@
 
 [node name="QuestScreen2" unique_id=884882908 instance=ExtResource("1_jhtj2")]
 
-[node name="QuestName" parent="BackgroundPanel/QuestNamePanel" parent_id_path=PackedInt32Array(422724960) index="0" unique_id=835568537]
+[node name="QuestName" parent="BackgroundPanel/MarginContainer/VBoxContainer/QuestNamePanel" parent_id_path=PackedInt32Array(422724960) index="0" unique_id=835568537]
 text = "Jump Training"
 
-[node name="Description" parent="BackgroundPanel" parent_id_path=PackedInt32Array(11746059) index="1" unique_id=432003202]
+[node name="PreviewImage" parent="BackgroundPanel/MarginContainer/VBoxContainer/PreviewContainer" parent_id_path=PackedInt32Array(180059290) index="0" unique_id=1489553454]
+texture = ExtResource("2_7hh0h")
+
+[node name="Description" parent="BackgroundPanel/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1588535480) index="2" unique_id=432003202]
 text = "Jump your way to victory! 
 Warning: Without the ability to jump, death is guaranteed!"
 autowrap_mode = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=561107291]
-position = Vector2(573.99994, 279.99997)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("2_7hh0h")

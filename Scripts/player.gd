@@ -1,7 +1,7 @@
 extends CharacterBody2D
-@onready var textNode = get_node_or_null("../UI/DialogueBox/Panel/Text")
-@onready var DialogueBox = get_node_or_null("../UI/DialogueBox")
-@onready var npcNameNode = get_node_or_null("../UI/DialogueBox/Panel/Name")
+@onready var textNode: RichTextLabel = $"../UI/DialogueBox/MarginContainer/Panel/Text"
+@onready var DialogueBox: Control = $"../UI/DialogueBox"
+@onready var npcNameNode: Label = $"../UI/DialogueBox/MarginContainer/Panel/Name"
 const SPEED = 150.0
 
 var movement_stopped = false

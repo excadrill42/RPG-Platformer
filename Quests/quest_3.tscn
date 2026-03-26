@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://by5bc5qg36xjw"]
+
+[ext_resource type="PackedScene" uid="uid://cmqyba208tmbu" path="res://Quests/quest_template.tscn" id="1_nb1rd"]
+
+[node name="Quest3" unique_id=363509898 instance=ExtResource("1_nb1rd")]
+
+[editable path="UI/QuestMenu"]

@@ -4,11 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://coxl515t8786d" path="res://Other Scenes/menu_button.tscn" id="2_tmseg"]
 
 [node name="QuestMenu" unique_id=1274150704 instance=ExtResource("1_h8cyd")]
+size_flags_horizontal = 4
 
-[node name="Resume" parent="VBoxContainer" parent_id_path=PackedInt32Array(1071716387) index="0" unique_id=1369936471 instance=ExtResource("2_tmseg")]
+[node name="VBoxContainer" parent="MarginContainer" parent_id_path=PackedInt32Array(2054514621) index="0" unique_id=1071716387]
+size_flags_horizontal = 1
+
+[node name="Resume" parent="MarginContainer/VBoxContainer" index="0" unique_id=1369936471 instance=ExtResource("2_tmseg")]
 layout_mode = 2
 text = "Resume"
 
-[node name="ExitLevel" parent="VBoxContainer" parent_id_path=PackedInt32Array(1071716387) index="1" unique_id=1015164981 instance=ExtResource("2_tmseg")]
+[node name="ExitLevel" parent="MarginContainer/VBoxContainer" index="1" unique_id=1015164981 instance=ExtResource("2_tmseg")]
 layout_mode = 2
 text = "Exit Level"
