@@ -9,6 +9,7 @@ var talking = false
 var direction: Vector2 = Vector2(0.0, 0.0)
 
 func _ready() -> void:
+	position = global.save_data.player_position
 	if textNode != null:
 		textNode.text = "I love Mariah"
 	if DialogueBox != null:
@@ -38,21 +39,9 @@ func talk(npc_text, npc_name, quest_screen, quest):
 	for line in npc_text:
 		textNode.text = line
 		await wait_for_e()
-	if ResourceLoader.exists(quest_screen):
-		var quest_screen_resource = load(quest_screen)
-		if quest_screen_resource is PackedScene:
-			DialogueBox.hide()
-			var quest_screen_scene = quest_screen_resource.instantiate()
-			$"../UI".add_child(quest_screen_scene)
-			var result = await wait_for_choice()
-			if result == "enter":
-				var quest_resource = load(quest)
-				if quest_resource is PackedScene:
-					global.player_current_position = position
-					print(global.player_current_position)
-					get_tree().change_scene_to_packed(quest_resource)
-					return
-			quest_screen_scene.queue_free()
+	var quest_scene_exists = await get_quest_scene(quest_screen, quest)
+	if quest_scene_exists:
+		return
 	end_dialogue()
 
 
@@ -77,3 +66,27 @@ func wait_for_choice():
 
 		if Input.is_action_just_pressed("q"):
 			return "quit"
+
+func enter_quest(quest) -> bool:
+	var quest_resource = load(quest)
+	if quest_resource is PackedScene:
+		global.save_data.player_position = position
+		print(global.save_data.player_position)
+		get_tree().change_scene_to_packed(quest_resource)
+		return true
+	else:
+		return false
+
+func get_quest_scene(quest_screen, quest):
+	if ResourceLoader.exists(quest_screen):
+		var quest_screen_resource = load(quest_screen)
+		if quest_screen_resource is PackedScene:
+			DialogueBox.hide()
+			var quest_screen_scene = quest_screen_resource.instantiate()
+			$"../UI".add_child(quest_screen_scene)
+			var result = await wait_for_choice()
+			if result == "enter":
+				if enter_quest(quest):
+					return true
+			quest_screen_scene.queue_free()
+	return false

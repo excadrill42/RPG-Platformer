@@ -2,6 +2,7 @@ extends Resource
 class_name SaveData
 @export var jump_unlocked = false
 @export var sprint_unlocked = false
+@export var player_position: Vector2 = Vector2(309.0, 227.0)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
