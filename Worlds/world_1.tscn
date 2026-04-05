@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://bmog4005dcbox"]
 
 [ext_resource type="PackedScene" uid="uid://bjbsxt4p56e16" path="res://Worlds/world_template.tscn" id="1_p3r1e"]
-[ext_resource type="Script" uid="uid://bnufysmt7sjgd" path="res://Scripts/world_1.gd" id="2_d51r2"]
 [ext_resource type="PackedScene" uid="uid://def7by7pn78ti" path="res://NPCs/box_guy.tscn" id="3_a6m6e"]
 [ext_resource type="PackedScene" uid="uid://ck8pklbi3atrn" path="res://NPCs/plane.tscn" id="4_sa81t"]
 
 [node name="World1" unique_id=502025764 instance=ExtResource("1_p3r1e")]
-script = ExtResource("2_d51r2")
 
 [node name="BoxGuy" parent="." index="4" unique_id=1608021186 instance=ExtResource("3_a6m6e")]
 position = Vector2(523, 250)
@@ -22,3 +20,4 @@ quest_screen = "res://Quest Screens/quest_screen_2.tscn"
 quest = "res://Quests/quest_2.tscn"
 
 [editable path="UI/DialogueBox"]
+[editable path="UI/LevelMenu"]

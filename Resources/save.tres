@@ -1,11 +1,10 @@
-[gd_resource type="Resource" script_class="SaveData" format=3]
+[gd_resource type="Resource" script_class="SaveData" format=3 uid="uid://bkd6c3pxhobyq"]
 
-[ext_resource type="Script" path="res://Resources/save_data.gd" id="1_dvlvu"]
+[ext_resource type="Script" uid="uid://dkd22c3ir1sxj" path="res://Resources/save_data.gd" id="1_dvlvu"]
+[ext_resource type="Curve" uid="uid://b8hvxlyglthgf" path="res://Resources/example_level_curve.tres" id="2_k5nac"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_dvlvu")
-jump_unlocked = true
-sprint_unlocked = true
-player_position = Vector2(498.30615, 280.0333)
+xp_curve = ExtResource("2_k5nac")
 metadata/_custom_type_script = "uid://dkd22c3ir1sxj"

@@ -2,19 +2,27 @@ extends CharacterBody2D
 @onready var textNode: RichTextLabel = $"../UI/DialogueBox/MarginContainer/Panel/Text"
 @onready var DialogueBox: Control = $"../UI/DialogueBox"
 @onready var npcNameNode: Label = $"../UI/DialogueBox/MarginContainer/Panel/Name"
+@onready var HitBox: CollisionShape2D = $HitBox
 const SPEED = 150.0
 
 var movement_stopped = false
 var talking = false
 var direction: Vector2 = Vector2(0.0, 0.0)
 
+signal input_pressed
+
 func _ready() -> void:
+	global.connect_player_signals(self)
+	global.toggle_movement.connect(toggle_movement)
 	position = global.save_data.player_position
 	if textNode != null:
 		textNode.text = "I love Mariah"
 	if DialogueBox != null:
 		DialogueBox.hide()
 
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("e"):
+		input_pressed.emit()
 
 func _physics_process(delta: float) -> void:
 	if !movement_stopped:
@@ -70,8 +78,9 @@ func wait_for_choice():
 func enter_quest(quest) -> bool:
 	var quest_resource = load(quest)
 	if quest_resource is PackedScene:
+		# Update global variables
 		global.save_data.player_position = position
-		print(global.save_data.player_position)
+		global.previous_xp = global.save_data.player_xp
 		get_tree().change_scene_to_packed(quest_resource)
 		return true
 	else:
@@ -90,3 +99,9 @@ func get_quest_scene(quest_screen, quest):
 					return true
 			quest_screen_scene.queue_free()
 	return false
+
+# Stop movement
+func toggle_movement():
+	movement_stopped = !movement_stopped
+	HitBox.disabled = !HitBox.disabled
+	print(movement_stopped)

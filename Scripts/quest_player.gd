@@ -20,8 +20,7 @@ var max_speed_factor : float = 1.0
 var target_speed : float
 
 func _ready() -> void:
-	jump_unlocked = global.save_data.jump_unlocked
-	sprint_unlocked = global.save_data.sprint_unlocked
+	get_abilities()
 
 func _physics_process(delta: float) -> void:
 	# Check if movement is paused
@@ -49,7 +48,6 @@ func _physics_process(delta: float) -> void:
 				speed.x = move_toward(speed.x, target_speed, ACCELERATION * delta)
 		else:
 			speed.x = move_toward(speed.x, 0.0, DECELERATION * delta)
-		print(speed.x)
 		
 		# Handle bumping into wall or ceiling
 		if is_touching_left_wall() and speed.x < 0:
@@ -73,7 +71,7 @@ func _physics_process(delta: float) -> void:
 		velocity = speed
 		move_and_slide()
 
-#collision functions
+# Collision functions
 func is_touching_left_wall() -> bool:
 	if is_on_wall():
 		for ray in get_tree().get_nodes_in_group("left_ray"):
@@ -92,3 +90,8 @@ func is_touching_ceiling() -> bool:
 			if ray.is_colliding():
 				return true
 	return false
+
+# Turn on unlocked abilities
+func get_abilities():
+	jump_unlocked = global.save_data.jump_unlocked
+	sprint_unlocked = global.save_data.sprint_unlocked
